@@ -1,0 +1,56 @@
+@startuml
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam ArrowColor #37474F
+skinparam node {
+  BorderColor #37474F
+  BackgroundColor #FAFAFA
+  FontColor #263238
+}
+
+title SIS-0321 · Proyecto P-09 «PasantiasHoy»\nDiagrama de despliegue — Laravel MVC + PostgreSQL (Docker Compose)
+
+node "PC del supervisor\n(navegador)" as PC {
+  artifact "Vistas Blade\n(recursos/views)" as BLADE
+}
+
+node "Host local\nDocker Compose · red «pasantias» (internal: true)" as HOST {
+
+  node "Contenedor «app»\nphp:8.3-fpm + nginx\nusuario no-root «www-data» · :8080" as APP {
+    artifact "Laravel 11 (runtime)\napp/ · resources/ · routes/" as LARAVEL
+    artifact ".env (variables de entorno)" as ENV
+  }
+
+  node "Contenedor «db»\npostgres:15 · :5432" as DB {
+    artifact "PostgreSQL 15\nBD «pasantias»" as PG
+    database "pgdata (volumen)" as VOL
+    artifact "migraciones y seeders\n(database/initdb.d)" as INIT
+  }
+}
+
+BLADE --> LARAVEL : HTTP\n127.0.0.1:8080
+LARAVEL --> PG : Eloquent / PDO\ndb:5432 (red interna)
+PG --> VOL : persistencia
+INIT --> PG : solo 1.er arranque\n(volumen vacío)
+
+note right of APP
+  **Secrets:** archivo .env fuera de Git.
+  La cadena de conexión se arma en config/database.php;
+  nunca se escribe en el código ni en la imagen.
+  Healthcheck: php artisan db:show.
+end note
+
+note right of DB
+  El puerto 5432 **no se publica** al host:
+  solo la app lo alcanza por la red interna.
+  Reinicio al dataset dorado:
+  docker compose down -v && docker compose up -d
+end note
+
+note bottom of HOST
+  Publicación solo en loopback (127.0.0.1).
+  Red internal: true → los contenedores no salen a internet.
+  Imagen multi-stage: composer:2 (build) → php:8.3-fpm (runtime).
+  Arranque: docker compose up -d --build
+end note
+@enduml
