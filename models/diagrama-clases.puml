@@ -1,0 +1,29 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Practicante {
+  - id : UUID {id}
+  - nombre : String
+  - meta_horas : Integer [0..1]
+}
+
+enum TipoRegistro {
+  CARGA
+  DESCUENTO
+}
+
+class RegistroHora {
+  - id : UUID {id}
+  - fecha : Date
+  - horas : Integer
+  - tipo : TipoRegistro
+}
+
+Practicante "1" *-- "1..*" RegistroHora : registra >
+
+note bottom of Practicante
+  El saldo de horas NO es un atributo:
+  se deriva de los registros (RN-01)
+end note
+@enduml
