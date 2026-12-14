@@ -1,0 +1,21 @@
+@startuml
+[*] --> SinUmbral : crear practicante
+
+state SinUmbral : meta_horas = null (RN-05)
+state AlDia : horas_acumuladas >= meta_horas
+state EnAlerta : horas_acumuladas < meta_horas (RN-04)
+
+SinUmbral --> AlDia : configurarMeta [horas >= meta]
+SinUmbral --> EnAlerta : configurarMeta [horas < meta]
+
+AlDia --> EnAlerta : ajustarMeta o anularRegistro [horas < meta]
+EnAlerta --> AlDia : registrarHoras [horas >= meta]
+
+AlDia --> AlDia : registrarHoras [horas >= meta]
+EnAlerta --> EnAlerta : registrarHoras [horas < meta]
+
+note right of AlDia 
+  La igualdad permanece aquí:
+  si horas == meta, NO genera alerta (RN-04)
+end note
+@enduml

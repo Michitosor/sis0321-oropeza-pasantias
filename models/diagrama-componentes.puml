@@ -1,0 +1,27 @@
+@startuml
+component "Vistas Blade (frontend)" as VISTAS
+component "Controladores Laravel" as CTRL {
+  component "PracticanteController" as PC
+  component "RegistroHoraController" as RHC
+  component "AlertaController" as AC
+}
+component "Servicios" as SVC {
+  component "PasantiasService" as PS
+  component "CalculoAlertas (DSS)" as DSS
+}
+component "Modelos Eloquent" as MODELOS {
+  component "Practicante" as P
+  component "RegistroHora" as RH
+}
+database "PostgreSQL" as BD
+interface "Rutas web" as RUTAS
+
+VISTAS --> RUTAS : <<use>>
+RUTAS --> CTRL : <<use>>
+CTRL --> SVC : <<use>>
+SVC --> MODELOS : <<use>>
+MODELOS --> BD : SQL / Eloquent
+
+DSS --> P : <<use>>
+DSS --> RH : <<use>>
+@enduml
