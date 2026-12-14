@@ -1,0 +1,21 @@
+@startuml
+actor "Supervisor" as SP
+participant "Controlador" as CTRL
+participant "ServicioPasantias" as SVC
+database "PostgreSQL" as BD
+
+SP -> CTRL : registrar horas (practicante_id, fecha, horas)
+CTRL -> SVC : POST /registro-horas
+SVC -> SVC : validar reglas (RN-02, RN-03)
+
+alt reglas validas (horas <= 8 y fecha <= hoy)
+    SVC -> BD : BEGIN TRANSACTION
+    SVC -> BD : INSERT INTO registro_horas
+    SVC -> BD : COMMIT
+    SVC -> CTRL : 201 Created + saldo derivado actualizado
+    CTRL --> SP : muestra confirmacion y nuevo saldo
+else reglas invalidas (ej. > 8h o fecha futura)
+    SVC --> CTRL : 400 Bad Request "registro rechazado"
+    CTRL --> SP : muestra mensaje de error claro
+end
+@enduml
