@@ -1,0 +1,36 @@
+@startuml
+object "pa : Practicante" as pa {
+  nombre = "Practicante A"
+  meta_horas = 120
+}
+object "ra : RegistroHora" as ra {
+  tipo = CARGA
+  horas = 84
+}
+
+object "pb : Practicante" as pb {
+  nombre = "Practicante B"
+  meta_horas = 120
+}
+object "rb : RegistroHora" as rb {
+  tipo = CARGA
+  horas = 120
+}
+
+object "pc : Practicante" as pc {
+  nombre = "Practicante C"
+  meta_horas = null
+}
+object "rc : RegistroHora" as rc {
+  tipo = CARGA
+  horas = 40
+}
+
+pa -- ra
+pb -- rb
+pc -- rc
+
+note bottom of pa : Saldo = 84, Meta = 120\n-> ALERTA (brecha 36)
+note bottom of pb : Saldo = 120, Meta = 120\n-> SIN ALERTA (RN-04: igualdad)
+note bottom of pc : Saldo = 40, Meta = null\n-> SIN ALERTA (RN-05: sin umbral)
+@enduml
