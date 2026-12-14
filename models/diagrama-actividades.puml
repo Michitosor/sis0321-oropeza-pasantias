@@ -1,0 +1,30 @@
+@startuml
+|Supervisor|
+start
+:Ingresa datos de registro
+(practicante, fecha, horas);
+
+|Sistema|
+if (¿Horas <= 0 o fecha futura?) then (sí)
+  :Rechazar registro (RN-03);
+  stop
+elseif (¿Horas > 8 sin autorización?) then (sí)
+  :Rechazar registro (RN-02);
+  stop
+else (datos válidos)
+  :Guardar registro en BD;
+  :Recalcular saldo derivado (RN-01);
+  
+  if (¿meta_horas es NULL?) then (sí)
+    :Sin alerta (RN-05);
+  elseif (saldo < meta_horas) then (sí)
+    :Generar ALERTA
+    (brecha = meta - saldo);
+  else (saldo >= meta)
+    :Sin alerta (RN-04: igualdad o superávit);
+  endif
+endif
+
+:Actualizar panel y resumen;
+stop
+@enduml
