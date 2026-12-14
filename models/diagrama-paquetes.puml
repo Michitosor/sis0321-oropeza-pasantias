@@ -1,0 +1,76 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultTextAlignment center
+skinparam ArrowColor #37474F
+skinparam package {
+  BorderColor #37474F
+  FontColor #263238
+}
+
+title SIS-0321 · Proyecto P-09 «PasantiasHoy»\nDiagrama de paquetes — Laravel MVC
+
+package "Presentacion\n(Vistas Blade · Rutas web)" <<Presentacion>> #E8F5E9 {
+  class "resources/views/*.blade.php" as Vistas
+  class "routes/web.php" as Rutas
+}
+
+package "Aplicacion\n(Controladores · Servicios)" <<Aplicacion>> #E3F2FD {
+  package "Controladores" {
+    class "PracticanteController" as PC
+    class "RegistroHoraController" as RHC
+    class "AlertaController" as AC
+  }
+  package "Servicios" {
+    class "PasantiasService" as PS
+    class "CalculoAlertas (DSS)" as DSS
+  }
+}
+
+package "Dominio\n(Modelos · Reglas de negocio)" <<Dominio>> #FFF8E1 {
+  package "Modelos" {
+    class "Practicante (Eloquent)" as P
+    class "RegistroHora (Eloquent)" as RH
+  }
+  package "Reglas" {
+    class "Reglas de negocio\nRN-01 ... RN-05" as RN
+  }
+}
+
+package "Infraestructura\n(Migraciones · Config · BD)" <<Infraestructura>> #F3E5F5 {
+  class "database/migrations" as Mig
+  class "database/seeders" as Seed
+  class "config/database.php" as Cfg
+  class "PostgreSQL 15" as BD
+}
+
+Presentacion ..> Aplicacion : <<use>>
+Aplicacion ..> Dominio : <<use>>
+Infraestructura ..> Dominio : <<use>>\npersiste modelos
+Infraestructura --> BD : SQL / Eloquent
+
+P ..> RN : <<use>>
+RH ..> RN : <<use>>
+DSS ..> P : <<use>>
+DSS ..> RH : <<use>>
+
+note bottom of Dominio
+  **Regla de dependencia (MVC):**
+  las flechas apuntan hacia adentro.
+  Dominio no conoce Aplicacion ni Presentacion.
+  RN-01: el saldo se deriva de los registros;
+  no es un atributo almacenado.
+end note
+
+note bottom of Infraestructura
+  Eloquent y PostgreSQL son detalles intercambiables:
+  los modelos acceden a la BD sin SQL directo.
+  Migraciones y seeders versionan el esquema.
+end note
+
+note bottom of Presentacion
+  Capa mas externa: traduce HTTP a casos de uso.
+  Rechazo RN-02 -> mensaje de error claro en la vista.
+  Empaquetado: Docker (app + db).
+end note
+@enduml
