@@ -7,8 +7,8 @@
 
 ## Enlaces
 - Repositorio: https://github.com/Michitosor/sis0321-oropeza-pasantias
-- Tablero Trello: (pendiente)
-- Video de defensa: (pendiente)
+- Tablero Trello: https://trello.com/b/rZvdv2bN/p-09-pasantias-oropeza-sis-0321
+- Video de defensa: (pendiente, antes del 23/12)
 
 ## Uso de IA
 Use la IA para revisar la coherencia y diseño de mis diagramas UML. 
