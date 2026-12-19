@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\PracticanteController;
+
+Route::get('/practicantes/crear', [PracticanteController::class, 'create'])->name('practicantes.create');
+
+Route::post('/practicantes', [PracticanteController::class, 'store'])->name('practicantes.store');
