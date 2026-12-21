@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Practicantes - Pasantías</title>
+    <title>Practicantes - Pasantias</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 min-h-screen py-10">
@@ -11,7 +11,7 @@
     <div class="max-w-3xl mx-auto px-4">
 
         <h1 class="text-3xl font-bold text-gray-800 mb-2">Practicantes</h1>
-        <p class="text-gray-500 text-sm mb-6">El saldo se deriva de los registros de horas (RN-01).</p>
+        <p class="text-gray-500 text-sm mb-6">El saldo se deriva de los registros de horas (RN-01). Haz clic en el nombre para configurar su meta.</p>
 
         @if(session('success'))
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
@@ -38,7 +38,9 @@
                 <tbody class="divide-y divide-gray-200">
                     @forelse($practicantes as $p)
                         <tr class="hover:bg-gray-50">
-                            <td class="px-4 py-3 text-gray-800">{{ $p->nombre }}</td>
+                            <td class="px-4 py-3">
+                                <a href="{{ route('practicantes.edit', $p->id) }}" class="text-blue-600 hover:underline font-medium">{{ $p->nombre }}</a>
+                            </td>
                             <td class="px-4 py-3 text-right text-gray-600">
                                 @if(is_null($p->meta_horas))
                                     <span class="italic text-gray-400">Sin meta</span>
