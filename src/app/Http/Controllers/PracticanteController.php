@@ -9,11 +9,15 @@ use Illuminate\Support\Facades\DB;
 class PracticanteController extends Controller
 {
     public function index()
-    {
-        $practicantes = DB::table('v_horas')->orderBy('id')->get();
+{
+    $practicantes = DB::table('v_horas')->orderBy('id')->get();
 
-        return view('practicantes.index', compact('practicantes'));
-    }
+    $resumen = DB::table('v_alertas')
+        ->selectRaw('COUNT(*) as total_en_alerta, COALESCE(SUM(brecha), 0) as brecha_total')
+        ->first();
+
+    return view('practicantes.index', compact('practicantes', 'resumen'));
+}
     public function create()
     {
         return view('practicantes.create');

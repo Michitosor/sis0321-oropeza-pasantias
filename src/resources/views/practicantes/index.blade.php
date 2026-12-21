@@ -12,6 +12,20 @@
 
         <h1 class="text-3xl font-bold text-gray-800 mb-2">Practicantes</h1>
         <p class="text-gray-500 text-sm mb-6">El saldo se deriva de los registros de horas (RN-01). Haz clic en el nombre para configurar su meta.</p>
+{{-- Tarjeta de resumen --}}
+<div class="bg-white rounded-lg shadow p-6 mb-6 flex items-center justify-between">
+    <div>
+        <p class="text-sm text-gray-500 uppercase tracking-wide">Resumen de alertas</p>
+        <p class="text-3xl font-bold text-gray-800 mt-1">
+            {{ $resumen->total_en_alerta }} en alerta · {{ $resumen->brecha_total }} h
+        </p>
+    </div>
+    @if($resumen->total_en_alerta > 0)
+        <span class="bg-red-100 text-red-700 text-sm font-bold px-3 py-1 rounded-full">Atención</span>
+    @else
+        <span class="bg-green-100 text-green-700 text-sm font-bold px-3 py-1 rounded-full">Todo bien</span>
+    @endif
+</div>
 
         @if(session('success'))
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
@@ -24,6 +38,7 @@
             <a href="{{ route('practicantes.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white text-sm font-bold py-2 px-4 rounded">Nuevo practicante</a>
             <a href="{{ route('registro-horas.create') }}" class="bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2 px-4 rounded">Cargar horas</a>
             <a href="{{ route('registro-horas.descuento.create') }}" class="bg-red-500 hover:bg-red-700 text-white text-sm font-bold py-2 px-4 rounded">Descontar horas</a>
+            <a href="{{ route('alertas.index') }}" class="bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-bold py-2 px-4 rounded">Ver alertas</a>
         </div>
 
         <div class="bg-white rounded-lg shadow overflow-hidden">
