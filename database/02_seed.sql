@@ -55,3 +55,6 @@ INSERT INTO registro_horas (practicante_id, fecha, horas, tipo) VALUES
 (3, '2026-11-03', 8, 'CARGA'),
 (3, '2026-11-04', 8, 'CARGA'),
 (3, '2026-11-05', 8, 'CARGA'); 
+
+-- Para re-ejecutar este seed sobre una BD con datos, limpiar primero:
+-- TRUNCATE TABLE registro_horas, practicantes RESTART IDENTITY CASCADE;

@@ -3,10 +3,11 @@
 -- VISTA DE SALDO (RN-01: El saldo se deriva de los eventos)
 CREATE OR REPLACE VIEW v_horas AS
 SELECT 
- p.id,
- p.nombre,
- p.meta_horas,
- COALESCE(SUM(r.horas), 0) AS saldo
+    p.id,
+    p.nombre,
+    p.meta_horas,
+    COALESCE(SUM(CASE WHEN r.tipo = 'CARGA' THEN r.horas ELSE 0 END), 0) -
+    COALESCE(SUM(CASE WHEN r.tipo = 'DESCUENTO' THEN r.horas ELSE 0 END), 0) AS saldo
 FROM practicantes p
 LEFT JOIN registro_horas r ON p.id = r.practicante_id AND r.deleted_at IS NULL
 WHERE p.deleted_at IS NULL

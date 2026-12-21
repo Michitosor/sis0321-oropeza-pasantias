@@ -28,3 +28,21 @@ El supervisor registra 6 horas a un practicante para una fecha pasada. El sistem
 que la fecha no sea futura y que el día no supere 8 h. Si es válido, guarda el evento y
 recalcula el saldo desde la vista. Si el saldo queda por debajo de la meta, el practicante
 aparece en el panel con su brecha, ordenado de mayor a menor déficit.
+## Logica de la fecha en los registros
+
+- `fecha` imputa el evento: es el día al que se asigna el movimiento.
+- `created_at` guarda el momento real en que se escribió el registro (auditoría).
+
+**Carga:** la fecha es el día en que el practicante trabajó.
+
+**Descuento:** la fecha es el día al que se imputa la corrección o la falta.
+No exige que exista una carga previa ese día, porque una falta injustificada
+tiene 0 horas cargadas y aun así puede recibir un descuento.
+
+**Tope de 8 h por día:** se aplica al total de horas imputadas a una misma fecha
+(cargas + descuentos). No al saldo acumulado.
+
+**Saldo:** es global. Suma de cargas menos suma de descuentos, sin importar la fecha.
+Un descuento se rechaza si supera el saldo acumulado (RN-02).
+
+**Actor:** el Supervisor de pasantías registra cargas y descuentos.
