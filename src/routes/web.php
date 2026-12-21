@@ -17,3 +17,5 @@ Route::post('/registro-horas', [RegistroHoraController::class, 'store'])->name('
 Route::get('/registro-horas/descuento', [RegistroHoraController::class, 'createDescuento'])->name('registro-horas.descuento.create');
     
 Route::post('/registro-horas/descuento', [RegistroHoraController::class, 'storeDescuento'])->name('registro-horas.descuento.store');
+
+Route::get('/practicantes', [PracticanteController::class, 'index'])->name('practicantes.index');
