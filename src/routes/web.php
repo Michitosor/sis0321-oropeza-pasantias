@@ -10,8 +10,10 @@ Route::post('/practicantes', [PracticanteController::class, 'store'])->name('pra
 
 use App\Http\Controllers\RegistroHoraController;
 
-// Mostrar formulario de carga de horas (GET)
 Route::get('/registro-horas/crear', [RegistroHoraController::class, 'create'])->name('registro-horas.create');
 
-// Guardar el registro de horas (POST)
 Route::post('/registro-horas', [RegistroHoraController::class, 'store'])->name('registro-horas.store');
+
+Route::get('/registro-horas/descuento', [RegistroHoraController::class, 'createDescuento'])->name('registro-horas.descuento.create');
+    
+Route::post('/registro-horas/descuento', [RegistroHoraController::class, 'storeDescuento'])->name('registro-horas.descuento.store');
