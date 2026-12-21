@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\PracticanteController;
+use App\Http\Controllers\AlertaController;
 
 Route::get('/practicantes/crear', [PracticanteController::class, 'create'])->name('practicantes.create');
 
@@ -22,3 +23,5 @@ Route::get('/practicantes', [PracticanteController::class, 'index'])->name('prac
 
 Route::get('/practicantes/{id}/edit', [PracticanteController::class, 'edit'])->name('practicantes.edit');
 Route::put('/practicantes/{id}', [PracticanteController::class, 'update'])->name('practicantes.update');
+
+Route::get('/alertas', [AlertaController::class, 'index'])->name('alertas.index');
