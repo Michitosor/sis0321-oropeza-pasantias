@@ -106,10 +106,10 @@ Tras ejecutar `docker compose down -v` y volver a levantar, la base de datos se 
 ## 7. Enlaces
 * **Repositorio:** https://github.com/Michitosor/sis0321-oropeza-pasantias
 * **Tablero Trello:** https://trello.com/b/rZvdv2bN/p-09-pasantias-oropeza-sis-0321
-* **Video de defensa:** (Pendiente de subir a YouTube como "No listado")
+* **Video de defensa:** https://youtu.be/4UpvMXmC7VI
 
 ## 8. Declaración de Uso de IA
-Se utilizó asistencia de un modelo de lenguaje de IA (Qwen) exclusivamente para:
+Se utilizó asistencia de un modelo de lenguaje de IA para:
 1. Revisión de coherencia, sintaxis y buenas prácticas en los diagramas UML (PlantUML).
 2. Generación inicial de archivos de configuración de contenedores (`Dockerfile`, `compose.yaml`).
 3. Depuración de errores específicos de virtualización y entorno en Windows.
