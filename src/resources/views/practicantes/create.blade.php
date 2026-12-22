@@ -53,6 +53,9 @@
                 <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full">
                     Guardar Practicante
                 </button>
+                <div class="mt-4 text-center">
+    <a href="{{ route('practicantes.index') }}" class="text-blue-500 hover:text-blue-700 text-sm">← Volver al listado</a>
+</div>
             </div>
         </form>
     </div>

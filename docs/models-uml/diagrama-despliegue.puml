@@ -8,23 +8,23 @@ skinparam node {
   FontColor #263238
 }
 
-title SIS-0321 · Proyecto P-09 «PasantiasHoy»\nDiagrama de despliegue — Laravel MVC + PostgreSQL (Docker Compose)
+title SIS-0321 · Proyecto P-09 «Pasantías»\nDiagrama de despliegue — Laravel 13 MVC + PostgreSQL 15 (Docker Compose)
 
 node "PC del supervisor\n(navegador)" as PC {
-  artifact "Vistas Blade\n(recursos/views)" as BLADE
+  artifact "Vistas Blade\n(resources/views)" as BLADE
 }
 
-node "Host local\nDocker Compose · red «pasantias» (internal: true)" as HOST {
+node "Host local\nDocker Compose · red «pasantias_net» (internal)" as HOST {
 
   node "Contenedor «app»\nphp:8.3-fpm + nginx\nusuario no-root «www-data» · :8080" as APP {
-    artifact "Laravel 11 (runtime)\napp/ · resources/ · routes/" as LARAVEL
-    artifact ".env (variables de entorno)" as ENV
+    artifact "Laravel 13 (runtime)\napp/ · resources/ · routes/" as LARAVEL
+    artifact ".env (variables de arentorno)" as ENV
   }
 
   node "Contenedor «db»\npostgres:15 · :5432" as DB {
     artifact "PostgreSQL 15\nBD «pasantias»" as PG
     database "pgdata (volumen)" as VOL
-    artifact "migraciones y seeders\n(database/initdb.d)" as INIT
+    artifact "scripts de inicio\n(database/*.sql)" as INIT
   }
 }
 
@@ -37,7 +37,6 @@ note right of APP
   **Secrets:** archivo .env fuera de Git.
   La cadena de conexión se arma en config/database.php;
   nunca se escribe en el código ni en la imagen.
-  Healthcheck: php artisan db:show.
 end note
 
 note right of DB
@@ -48,9 +47,8 @@ note right of DB
 end note
 
 note bottom of HOST
-  Publicación solo en loopback (127.0.0.1).
-  Red internal: true → los contenedores no salen a internet.
-  Imagen multi-stage: composer:2 (build) → php:8.3-fpm (runtime).
+  Publicación solo en loopback (127.0.0.1:8080).
+  Red interna aislada.
   Arranque: docker compose up -d --build
 end note
 @enduml

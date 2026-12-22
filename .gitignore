@@ -4,3 +4,8 @@
 /node_modules/
 /storage/logs/
 Thumbs.db
+docker-compose.override.yml
+src/vendor/
+src/node_modules/
+src/storage/logs/
+src/bootstrap/cache/

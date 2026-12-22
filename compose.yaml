@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pasantias_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./src:/var/www
+    networks:
+      - pasantias_net
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:alpine
+    container_name: pasantias_nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - pasantias_net
+    depends_on:
+      - app
+
+  db:
+    image: postgres:15-alpine
+    container_name: pasantias_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pasantias
+      POSTGRES_USER: pasantias_user
+      POSTGRES_PASSWORD: pasantias_yugis
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./database/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+      - ./database/03_vistas.sql:/docker-entrypoint-initdb.d/03_vistas.sql
+    networks:
+      - pasantias_net
+    # no pongo port para no exponer el host por si aca
+
+networks:
+  pasantias_net:
+    driver: bridge
+
+volumes:
+  pgdata:
